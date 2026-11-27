@@ -9,6 +9,7 @@ import {
 import { createRoot } from 'react-dom/client';
 import { Emoji } from './components/emoji';
 import type { RenderComponentRef } from '@plait/common';
+import { withMindFreeDrag } from './with-mind-free-drag';
 
 export const withMindExtend = (board: PlaitBoard) => {
   const newBoard = board as PlaitBoard & PlaitMindBoard & PlaitMindEmojiBoard;
@@ -38,5 +39,5 @@ export const withMindExtend = (board: PlaitBoard) => {
     return ref;
   };
 
-  return newBoard;
+  return withMindFreeDrag(newBoard);
 };

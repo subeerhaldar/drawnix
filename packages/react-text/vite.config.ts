@@ -3,7 +3,6 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import dts from 'vite-plugin-dts';
 import * as path from 'path';
-import { nxViteTsPaths } from '@nx/vite/plugins/nx-tsconfig-paths.plugin';
 
 export default defineConfig({
   root: __dirname,
@@ -11,7 +10,6 @@ export default defineConfig({
 
   plugins: [
     react(),
-    nxViteTsPaths(),
     dts({
       entryRoot: 'src',
       tsconfigPath: path.join(__dirname, 'tsconfig.lib.json'),
@@ -20,7 +18,7 @@ export default defineConfig({
 
   // Uncomment this if you are using workers.
   // worker: {
-  //  plugins: [ nxViteTsPaths() ],
+  //  plugins: () => [],
   // },
 
   // Configuration for building your library.
@@ -68,6 +66,7 @@ export default defineConfig({
   },
 
   resolve: {
+    tsconfigPaths: true,
     alias: {
       '@plait': path.resolve(__dirname, 'src'), // 根据项目结构调整路径
       'react-text': path.resolve(__dirname, 'packages/react-text/src'), // 配置 lib 包的别名
