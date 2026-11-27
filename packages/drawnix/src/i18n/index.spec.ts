@@ -6,21 +6,21 @@ describe('i18nInsidePlaitHook', () => {
     const board = {};
     const i18n = i18nInsidePlaitHook(board);
 
-    expect(i18n.language).toBe('zh');
-    expect(i18n.t('general.delete')).toBe('删除');
-
-    setBoardLanguage(board, 'en');
-
     expect(i18n.language).toBe('en');
     expect(i18n.t('general.delete')).toBe('Delete');
+
+    setBoardLanguage(board, 'zh');
+
+    expect(i18n.language).toBe('zh');
+    expect(i18n.t('general.delete')).toBe('删除');
   });
 
   it('keeps the returned t() up-to-date even if the language is set after initialization', () => {
     const board = {};
     const { t } = i18nInsidePlaitHook(board);
 
-    setBoardLanguage(board, 'en');
+    setBoardLanguage(board, 'zh');
 
-    expect(t('general.delete')).toBe('Delete');
+    expect(t('general.delete')).toBe('删除');
   });
 });

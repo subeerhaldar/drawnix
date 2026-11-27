@@ -41,7 +41,7 @@ import { TTDDialog } from './components/ttd-dialog/ttd-dialog';
 import { CleanConfirm } from './components/clean-confirm/clean-confirm';
 import { buildTextLinkPlugin } from './plugins/with-text-link';
 import { LinkPopup } from './components/popup/link-popup/link-popup';
-import { I18nProvider, setBoardLanguage } from './i18n';
+import { DEFAULT_LANGUAGE, I18nProvider, setBoardLanguage } from './i18n';
 import type { Language } from './i18n/types';
 import { Tutorial } from './components/tutorial';
 import { LASER_POINTER_CLASS_NAME } from './utils/laser-pointer';
@@ -128,7 +128,7 @@ export const Drawnix: React.FC<DrawnixProps> = ({
     theme?.themeColorMode || ThemeColorMode.default
   );
   const { toast, showToast } = useToast();
-  const lastKnownLanguageRef = useRef<Language>(initialLanguage ?? 'zh');
+  const lastKnownLanguageRef = useRef<Language>(initialLanguage ?? DEFAULT_LANGUAGE);
 
   if (board) {
     board.appState = appState;

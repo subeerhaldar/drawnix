@@ -8,7 +8,7 @@ import {
 } from './translations';
 import { Language, Translations, I18nContextType, I18nProviderProps } from './types';
 
-const DEFAULT_LANGUAGE: Language = 'zh';
+export const DEFAULT_LANGUAGE: Language = 'en';
 const boardLanguageMap = new WeakMap<object, Language>();
 
 // Translation data

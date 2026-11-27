@@ -31,7 +31,7 @@ export function App() {
   const [value, setValue] = useState<AppValue>({ children: [] });
   const [initialToolState, setInitialToolState] = useState<Partial<DrawnixToolState>>();
   const [preference, setPreference] = useState<MainBoardPreference>({
-    language: 'zh',
+    language: 'en',
     copyTransparent: false,
     exportTransparent: false,
   });
